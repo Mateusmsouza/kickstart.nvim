@@ -258,7 +258,7 @@ rtp:prepend(lazypath)
 -- NOTE: Here is where you install your plugins.
 require('lazy').setup({
   -- NOTE: Plugins can be added with a link (or for a github repo: 'owner/repo' link).
-  'NMAC427/guess-indent.nvim', -- Detect tabstop and shiftwidth automatically
+  { 'NMAC427/guess-indent.nvim', opts = { auto_cmd = true }, lazy = false }, -- Detect tabstop and shiftwidth automatically
 
   { 'ellisonleao/gruvbox.nvim', priority = 1000, config = true, opts = ... }, -- Add gruvbox theme
   -- dev icons
@@ -1413,3 +1413,12 @@ require('lazy').setup({
 
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = 'go',
+  callback = function()
+    --vim.opt_local.expandtab = true
+    vim.opt_local.tabstop = 4
+    --vim.opt_local.shiftwidth = 2
+    --vim.opt_local.softtabstop = 2
+  end,
+})
